@@ -15,14 +15,28 @@ app.get("/", (req, res) => {
         app: "Simple Task Manager API",
         developer: "Phiong Herson",
         role: "Back-End Developer",
-        version: "1.0.0",
-        status: "Running"
+        version: "2.0.0",
+        status: "Running",
+        message: "Auto-Deploy berhasil!"
     });
 });
+
+app.get("/api/about", (req, res) => {
+    res.json({
+        name: "Simple Task Manager",
+        description: "Aplikasi manajemen tugas sederhana",
+        framework: "Express.js",
+        platform: "Render",
+        deployment: "Automatic Deployment"
+    });
+});
+
+
 app.get("/api/tasks", (req, res) => res.json(tasks));
 app.get("/health", (req, res) => {
     res.status(200).json({ status: "healthy" });
 });
+
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });
