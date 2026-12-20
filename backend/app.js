@@ -2,10 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const { Pool } = require("pg");
 const app = express();
-
 app.use(cors());
 app.use(express.json());
-
 const PORT = process.env.PORT || 3000;
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -64,7 +62,6 @@ app.get("/api/tasks", async (req, res) => {
         res.status(500).json({ message: "Gagal mengambil data" });
     }
 });
-
 app.post("/api/tasks", async (req, res) => {
     try {
         const { title } = req.body || {};
