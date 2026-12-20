@@ -10,6 +10,7 @@ const tasks = [
     { id: 2, title: "Membuat REST API", completed: true }
 ];
 
+// Route Main
 app.get("/", (req, res) => {
     res.json({
         app: process.env.APP_NAME || "Simple Task Manager API",
